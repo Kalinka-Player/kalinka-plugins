@@ -16,8 +16,8 @@
   "license": "GPL-3.0-or-later",
   "source": {"repository": "https://github.com/Kalinka-Player/kalinka-plugin-webradio", "subdirectory": ""},
   "type": "input_module",
-  "tier": "unofficial",
-  "maturity": "experimental",
+  "tier": "official",
+  "maturity": "stable",
   "categories": ["radio", "streaming"],
   "delivery": "independent",
   "releases": [

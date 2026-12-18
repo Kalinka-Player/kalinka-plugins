@@ -546,7 +546,7 @@
           "url": "https://github.com/Kalinka-Player"
         }
       ],
-      "maturity": "experimental",
+      "maturity": "stable",
       "name": "Bluetooth",
       "releases": [],
       "schema_version": 1,
@@ -555,7 +555,7 @@
         "subdirectory": "packages/kalinka-plugin-bluetooth"
       },
       "summary": "Play from a phone or computer to {player} over Bluetooth.",
-      "tier": "unofficial",
+      "tier": "official",
       "type": "input_module"
     },
     {
@@ -2922,7 +2922,7 @@
           "url": "https://github.com/Kalinka-Player"
         }
       ],
-      "maturity": "experimental",
+      "maturity": "stable",
       "name": "Web Radio",
       "releases": [
         {
@@ -2993,10 +2993,10 @@
         "subdirectory": ""
       },
       "summary": "Listen to internet radio stations from around the world on {player}.",
-      "tier": "unofficial",
+      "tier": "official",
       "type": "input_module"
     }
   ],
-  "revision": "94c4312c0a2981c905aa6064f74c5159ac27da05",
+  "revision": "33101b9d367e4a897acdd31f4052bf10fd20ad47",
   "schema_version": 1
 }

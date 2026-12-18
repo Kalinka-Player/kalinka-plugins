@@ -105,14 +105,20 @@ class CatalogTests(unittest.TestCase):
                 for text in display_text:
                     self.assertNotRegex(text, r"\bKalinka\b(?! Player\b)")
 
-    def test_only_jamendo_localfiles_and_upnp_are_official(self):
+    def test_official_plugins_are_the_reviewed_set(self):
         plugins = build_catalog()["plugins"]
-        official = {"jamendo", "localfiles", "upnp"}
+        official = {"jamendo", "localfiles", "upnp", "bluetooth", "webradio"}
         self.assertEqual({p["id"] for p in plugins if p["tier"] == "official"}, official)
         for plugin in plugins:
             with self.subTest(plugin=plugin["id"]):
                 self.assertEqual(plugin["tier"],
                                  "official" if plugin["id"] in official else "unofficial")
+
+    def test_experimental_plugins_are_the_reviewed_set(self):
+        plugins = build_catalog()["plugins"]
+        self.assertEqual({p["id"] for p in plugins if p["maturity"] == "experimental"},
+                         {"airplay", "dummydevice", "roon"})
+        self.assertEqual({p["id"] for p in plugins if p["maturity"] == "deprecated"}, set())
 
     def test_native_platform_cannot_be_all(self):
         self.rename_wheel("kalinka_plugin_example_radio-1.2.0-cp311-cp311-manylinux_2_28_aarch64.whl")
@@ -138,13 +144,15 @@ class CatalogTests(unittest.TestCase):
             "webradio": "input_module",
         })
 
-    def test_streaming_services_are_unofficial_independent_inputs(self):
+    def test_streaming_services_are_independent_inputs(self):
         entries = {p["id"]: p for p in build_catalog()["plugins"]}
-        for plugin_id, license_id in (("spotify", "MIT"), ("qobuz", "Apache-2.0"),
-                                      ("tidal", "GPL-3.0-or-later"), ("webradio", "GPL-3.0-or-later")):
+        for plugin_id, license_id, tier in (("spotify", "MIT", "unofficial"),
+                                            ("qobuz", "Apache-2.0", "unofficial"),
+                                            ("tidal", "GPL-3.0-or-later", "unofficial"),
+                                            ("webradio", "GPL-3.0-or-later", "official")):
             with self.subTest(plugin_id=plugin_id):
                 plugin = entries[plugin_id]
-                self.assertEqual(plugin["tier"], "unofficial")
+                self.assertEqual(plugin["tier"], tier)
                 self.assertEqual(plugin["type"], "input_module")
                 self.assertEqual(plugin["delivery"], "independent")
                 self.assertEqual(plugin["license"], license_id)
