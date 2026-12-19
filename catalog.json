@@ -768,6 +768,72 @@
               "architectures": [
                 "all"
               ],
+              "filename": "kalinka-plugin-qobuz_5.8.0_all.deb",
+              "format": "deb",
+              "package": {
+                "architecture": "all",
+                "name": "kalinka-plugin-qobuz",
+                "version": "5.8.0"
+              },
+              "platform": "linux",
+              "sha256": "4411870813be3ef2bb6b66fd2869e3bd04c966e95d0de38f86f7a553fa06f854",
+              "size_bytes": 113070,
+              "targets": [
+                {
+                  "id": "debian",
+                  "versions": [
+                    "13"
+                  ]
+                },
+                {
+                  "id": "ubuntu",
+                  "versions": [
+                    "24.04"
+                  ]
+                }
+              ],
+              "url": "https://github.com/Kalinka-Player/kalinka-plugin-qobuz/releases/download/kalinka-plugin-qobuz-v5.8.0/kalinka-plugin-qobuz_5.8.0_all.deb"
+            }
+          ],
+          "channel": "stable",
+          "data_rollback": "manual",
+          "published_at": "2026-12-19T02:14:14Z",
+          "release_notes": "https://github.com/Kalinka-Player/kalinka-plugin-qobuz/releases/tag/kalinka-plugin-qobuz-v5.8.0",
+          "requires": {
+            "architectures": [
+              "all"
+            ],
+            "capabilities": [],
+            "notes": [
+              "Requires Kalinka Player server 5.21.0 or newer (below 6.0.0), which brings plugin SDK 3.24, and Python 3.11 or newer. The package does not install on an older server.",
+              "An active Qobuz subscription is required. This integration is not endorsed by Qobuz.",
+              "The package is architecture-independent but requires a compatible Debian-packaged Kalinka Player server and resolvable Python dependencies. It is not a macOS, Windows or RPM package.",
+              "Initial distro allowlist is Debian 13 and Ubuntu 24.04. Upstream describes broader Debian-family support; expand the curated list only after review.",
+              "Qobuz Connect pairing requires local-network mDNS (UDP 5353) and TCP 8183 by default; playback handoffs also need an outbound WebSocket connection.",
+              "The Qobuz root and every listing of catalogs and albums open as cards.",
+              "AI search suggests Qobuz's editorial playlists, shown by the Kalinka Player app 0.28.0 or newer. The text embedder's runtime (onnxruntime and tokenizers) is offered as optional packages from the package's allow-list; onnxruntime has wheels for x86_64 and aarch64 only, and the Mood / AI search setting turns the feature off.",
+              "Qobuz supplies tracks for the server's Keep playing and for Add similar tracks in the Kalinka Player app 0.29.0 or newer, which also marks and unmarks Qobuz favourites with a heart. The Qobuz root gains My Favourites, with a catalog for each kind of favourite.",
+              "Server 5.21.0 lists favourites only from sources that say they keep them, so with Qobuz 5.6.0 or older Qobuz drops out of the app's Favourites. Upgrade Qobuz together with the server.",
+              "With Kalinka Player server 5.26.0 or newer, which brings plugin SDK 3.28, a listed Qobuz track states the format the Audio quality setting will ask Qobuz for, so the Kalinka Player app 0.33.0 or newer marks it HI-RES, CD or MP3 before it plays; an older server drops the format. Artist portraits are served through Kalinka Player, so the browser player shows them."
+            ],
+            "platforms": [
+              "linux"
+            ],
+            "python": ">=3.11",
+            "sdk": ">=3.24,<4",
+            "server": ">=5.21,<6"
+          },
+          "source_commit": "2f772798819ac155e8234450483a669cd46e5f94",
+          "source_tag": "kalinka-plugin-qobuz-v5.8.0",
+          "version": "5.8.0",
+          "withdrawn": false
+        },
+        {
+          "artifacts": [
+            {
+              "architectures": [
+                "all"
+              ],
               "filename": "kalinka-plugin-qobuz_5.7.0_all.deb",
               "format": "deb",
               "package": {
@@ -2137,6 +2203,73 @@
               "architectures": [
                 "all"
               ],
+              "filename": "kalinka-plugin-tidal_0.9.0_all.deb",
+              "format": "deb",
+              "package": {
+                "architecture": "all",
+                "name": "kalinka-plugin-tidal",
+                "version": "0.9.0"
+              },
+              "platform": "linux",
+              "sha256": "dab47bddee3bab369beaaea167997c1159fe72c7c5d6d2b5e056d25caed58e21",
+              "size_bytes": 41168,
+              "targets": [
+                {
+                  "id": "debian",
+                  "versions": [
+                    "13"
+                  ]
+                },
+                {
+                  "id": "ubuntu",
+                  "versions": [
+                    "24.04"
+                  ]
+                }
+              ],
+              "url": "https://github.com/Kalinka-Player/kalinka-plugin-tidal/releases/download/kalinka-plugin-tidal-v0.9.0/kalinka-plugin-tidal_0.9.0_all.deb"
+            }
+          ],
+          "channel": "stable",
+          "data_rollback": "manual",
+          "published_at": "2026-12-19T02:16:56Z",
+          "release_notes": "https://github.com/Kalinka-Player/kalinka-plugin-tidal/releases/tag/kalinka-plugin-tidal-v0.9.0",
+          "requires": {
+            "architectures": [
+              "x86_64",
+              "aarch64"
+            ],
+            "capabilities": [],
+            "notes": [
+              "Requires Kalinka Player server 5.17.0 or newer (below 6), which brings plugin SDK 3.19, and Python 3.11 or newer. AAC, MP4 and segmented streams play on renderer 0.10.0 or newer.",
+              "Sign in by approving this player at the TIDAL link in plugin settings; Kalinka Player connects automatically. If TIDAL ends the session, plugin settings warn that the sign-in expired and offer a new link. Playback requires a TIDAL streaming subscription; availability depends on the account and region.",
+              "Maximum audio quality offers Lossless (16-bit / 44.1 kHz) and Max (up to 24-bit / 192 kHz). Plays direct and segmented FLAC, AAC and MP3 streams; TIDAL chooses the codec, and may return AAC for a lossless request. Encrypted streams and Dolby Atmos are refused. TIDAL playlists are read-only.",
+              "The plugin reports the encoded audio codec separately from the container or manifest type, so Kalinka Player 5.17.0+ can forward it to a compatible app's Now Playing display instead of MP4 or DASH. Unknown codecs are left unset, falling back to the source format as before.",
+              "The architecture-independent DEB is built and tested on Debian 13 and Ubuntu 24.04 for ARM64 and amd64. A compatible Debian-packaged Kalinka Player server and resolvable Python dependencies are required.",
+              "This integration uses the unofficial tidalapi client. Automated tests use fake API responses.",
+              "To change accounts, turn on Unlink Tidal in plugin settings and apply and restart, then sign in again.",
+              "With Kalinka Player 5.19.0 or newer, which brings plugin SDK 3.22, the TIDAL root opens as cards and search keeps TIDAL's own order; an older server keeps the root as rows and ranks search hits by name. Search leaves out artist profiles with nothing released.",
+              "With Kalinka Player 5.21.0 or newer, which brings plugin SDK 3.24, tracks, albums, artists and playlists can be marked and unmarked as favourites while signed in, and a change shows in the TIDAL app. That server asks for favourites only from sources that say they keep them, which TIDAL 0.7.0 does not; an older server only lists them. Favourites list most recently marked first and cannot be searched.",
+              "With Kalinka Player 5.26.0 or newer, which brings plugin SDK 3.28, a listed track states the format TIDAL keeps it in, up to the requested quality, so the Kalinka Player app 0.33.0 or newer marks it HI-RES, CD or AAC before it plays; the stream TIDAL serves may still be lower, and an older server drops the format. Discovery pages and My Collection mark their shelves for previews, which that app shows as covers or short track lists."
+            ],
+            "platforms": [
+              "linux"
+            ],
+            "python": ">=3.11",
+            "sdk": ">=3.19,<4",
+            "server": ">=5.17.0,<6"
+          },
+          "source_commit": "553a449e5ea4febdbac5392fa546428a8b5884ab",
+          "source_tag": "kalinka-plugin-tidal-v0.9.0",
+          "version": "0.9.0",
+          "withdrawn": false
+        },
+        {
+          "artifacts": [
+            {
+              "architectures": [
+                "all"
+              ],
               "filename": "kalinka-plugin-tidal_0.8.0_all.deb",
               "format": "deb",
               "package": {
@@ -2997,6 +3130,6 @@
       "type": "input_module"
     }
   ],
-  "revision": "33101b9d367e4a897acdd31f4052bf10fd20ad47",
+  "revision": "5a97447a2a07721f2f9d2357136f506c60f765d5",
   "schema_version": 1
 }

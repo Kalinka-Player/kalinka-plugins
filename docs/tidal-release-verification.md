@@ -1,5 +1,31 @@
 # TIDAL release verification
 
+## 0.9.0
+
+Verified on 2026-12-19 against the published [TIDAL 0.9.0 release](https://github.com/Kalinka-Player/kalinka-plugin-tidal/releases/tag/kalinka-plugin-tidal-v0.9.0).
+
+| Field | Verified value |
+| --- | --- |
+| Source tag | `kalinka-plugin-tidal-v0.9.0` |
+| Source commit | `553a449e5ea4febdbac5392fa546428a8b5884ab` |
+| Published at | `2026-12-19T02:16:56Z` |
+| Artifact | `kalinka-plugin-tidal_0.9.0_all.deb` |
+| Size | 41,168 bytes |
+| SHA-256 | `dab47bddee3bab369beaaea167997c1159fe72c7c5d6d2b5e056d25caed58e21` |
+| DEB Package / Version / Architecture | `kalinka-plugin-tidal` / `0.9.0` / `all` |
+| Python distribution / version | `kalinka-plugin-tidal` / `0.9.0` |
+| Entry point | `kalinka_plugin_tidal = kalinka_plugin_tidal:KalinkaPluginTidal` |
+
+Downloaded the DEB, `SHA256SUMS`, and `build-info.json`. The DEB matches its GitHub asset size and SHA-256 digest, its checksum file, and the build metadata, including the tagged source commit.
+
+Inspected native headers, the embedded wheel, dependencies, entry point, trigger and removal script without installing the package or executing its contents. The only payload file is the `py3-none-any` wheel under `/opt/kalinka/wheels/`; its Python modules match the tagged source byte for byte, apart from the generated `_version.py`.
+
+The DEB still declares `kalinka-server (>= 5.11.0)` and SDK 3.19 or newer, unchanged from 0.8.0, so this record keeps requiring server 5.17.0 or newer.
+
+The [release workflow](https://github.com/Kalinka-Player/kalinka-plugin-tidal/actions/runs/50430469195) passed all 240 tests (2 skipped) on Python 3.11 and 3.13, plus package builds, inspections and packaged-wheel tests on Debian 13 and Ubuntu 24.04, each on ARM64 and amd64. The published package comes from Debian 13 ARM64.
+
+This release states the format TIDAL keeps a listed track in, through the `Track` fields `mime_type`, `audio_codec`, `sample_rate` and `bits_per_sample` that plugin SDK 3.28 (Kalinka Player 5.26.0) adds. The fields are passed as keyword arguments that an older SDK's `Track` ignores, so the plugin still loads on SDK 3.19. It also marks discovery pages and My Collection with carousel previews using existing SDK fields. The stable classification, unofficial tier and manual data rollback policy are unchanged.
+
 ## 0.8.0
 
 Verified on 2026-11-26 against the published [TIDAL 0.8.0 release](https://github.com/Kalinka-Player/kalinka-plugin-tidal/releases/tag/kalinka-plugin-tidal-v0.8.0).
